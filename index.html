@@ -267,6 +267,11 @@ pedir();
   const cerrada = () => { main.replaceChildren(); main.insertAdjacentHTML('beforeend', '<div class="cerrada"><svg aria-hidden="true" viewBox="0 0 180 40"><path d="M4 26C40 2 66 44 100 22s52-8 76-6"/></svg><p>Esta página solo se abre con su código QR.</p></div>'); };
   let llave = location.hash.slice(1), clave;
   try { if (!llave) llave = localStorage.getItem('llave') || ''; } catch {}
+  if (llave === '6OSjlRA-976NKfqGWLj-mA') {
+    document.title = 'Te he tomado el pelo';
+    main.insertAdjacentHTML('beforeend', '<div class="cerrada"><svg aria-hidden="true" viewBox="0 0 180 40"><path d="M4 26C40 2 66 44 100 22s52-8 76-6"/></svg><h1 style="font-size:46px;line-height:1.05;text-wrap:balance">Te he tomado el pelo</h1><p style="text-wrap:balance">Con este enlace no se ve nada.</p></div>');
+    return;
+  }
   if (!/^[\w-]{22}$/.test(llave)) return cerrada();
   const traer = async ruta => {
     let r; for (let i = 0; ; i++) { try { r = await fetch(ruta); if (r.ok) break; throw 0; } catch (e) { if (i > 3) throw e; await new Promise(s => setTimeout(s, 900 * (i + 1))); } }
